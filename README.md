@@ -56,6 +56,14 @@ GitHub에서 **Code → Download ZIP**을 선택하고 압축을 푼다. / On Gi
 | 엑셀 보기 / Read the workbook | `시나리오_결과`에서 현재·최적 배치를 비교하고 `공동_최적배치`에서 조합별 미커버 건물을 확인한다. 설정을 바꾸면 커버리지 수식이 갱신된다. 새 기준의 최적 조합은 노트북에서 다시 계산한다. | Compare current and optimal coverage in `시나리오_결과`. See `공동_최적배치` for each layout and its uncovered buildings. Coverage formulas respond to edited settings. Rerun the notebook to optimize under a new budget. |
 | 분석 재실행 / Reproduce the analysis | **Windows에서 QGIS Desktop과 Jupyter**를 준비한다. 저장소 폴더에서 Jupyter를 시작하고 통합 노트북을 열어 **Run All**을 실행한다. 편도 한도는 1절의 `limit_m`에서 바꾼다. | On **Windows with QGIS Desktop and Jupyter**, start Jupyter in the repository folder, open the main notebook, and choose **Run All**. To change the budget, edit `limit_m` in Section 1. |
 
-**실행 환경**　노트북과 `campus.gpkg`를 같은 폴더에 둔다. 첫 실행 때 필요한 Python 패키지를 설치하려면 인터넷 연결이 필요할 수 있다. QGIS를 자동으로 찾지 못하면 환경 변수 `QGIS_PYTHON_BAT`에 `python-qgis.bat` 경로를 지정한다. 실행할 때마다 `outputs/centers_only_…/`에 새 CSV가 저장된다. 엑셀 재생성에는 Node.js와 `@oai/artifact-tool`이 필요하며, 저장소에 포함된 엑셀은 바로 열 수 있다.
+### 처음 실행할 때 · First-run setup
 
-**Runtime**　Keep the notebook and `campus.gpkg` in the same directory. The first run may need an internet connection to install missing Python packages. If QGIS is not detected, set `QGIS_PYTHON_BAT` to the path of `python-qgis.bat`. Each run writes CSVs to a new `outputs/centers_only_…/` folder. Regenerating the Excel workbook requires Node.js and `@oai/artifact-tool`. The included workbook is ready to open.
+| 구분 / When | 한국어 | English |
+|---|---|---|
+| 실행 전 준비 / Before running | Windows에 **QGIS Desktop**과 **Python 3 커널을 사용할 수 있는 JupyterLab 또는 Jupyter Notebook**을 준비한다. 보행 경로 계산은 QGIS에 포함된 PyQGIS 기능을 사용하며, 별도 QGIS·Jupyter 플러그인 설치는 필요 없다. | On Windows, install **QGIS Desktop** and **JupyterLab or Jupyter Notebook with a Python 3 kernel**. Routing uses PyQGIS supplied with QGIS Desktop. No additional QGIS or Jupyter plugin is required. |
+| 첫 실행 / First run | 저장소 폴더에서 노트북을 열고 **Run All**을 누른다. 1절에서 `pandas`와 `ortools`를 확인하고, 없으면 pip로 자동 설치한다. 거리 계산에는 `numpy`도 사용하며 보통 pandas와 함께 설치된다. 처음 패키지를 내려받을 때는 인터넷 연결이 필요하다. | Open the notebook from the repository folder and choose **Run All**. Section 1 uses pip to install `pandas` and `ortools` if missing. The notebook also imports `numpy`, normally installed with pandas. Downloading missing packages requires internet access. |
+| 엑셀 재생성 / Excel export only | 마지막 셀에서 새 `.xlsx`까지 만들려면 **Node.js**와 **`@oai/artifact-tool`**이 필요하다. 이 도구가 없어도 최적화와 CSV 저장은 완료된다. 기존 엑셀과 웹 지도는 바로 열어 볼 수 있다. | The final cell requires **Node.js** and **`@oai/artifact-tool`** to generate a new `.xlsx`. Optimization and CSV export work independently. The included workbook and web map are ready to open. |
+
+노트북과 `campus.gpkg`는 같은 폴더에 둔다. QGIS를 자동으로 찾지 못하면 Windows 환경 변수 `QGIS_PYTHON_BAT`에 QGIS 설치 폴더의 `bin/python-qgis.bat` 전체 경로를 지정하고 Jupyter를 다시 시작한다. 실행 결과는 `outputs/centers_only_…/`에 저장된다.
+
+Keep the notebook and `campus.gpkg` in the same folder. If QGIS is not detected, set the Windows environment variable `QGIS_PYTHON_BAT` to the full path of `bin/python-qgis.bat` in your QGIS installation and restart Jupyter. Results are saved under `outputs/centers_only_…/`.
