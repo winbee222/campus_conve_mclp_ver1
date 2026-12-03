@@ -14,25 +14,29 @@
 | 보행거리 / Walking distance | QGIS에서 작성한 양방향 보행망을 따라 수요 건물 중심점에서 점포 중심점까지의 최단거리를 구한다. 보행망에 그린 건물 내부 연결선도 포함한다. | The shortest path runs from the demand building centroid to the store centroid along the mapped, bidirectional walking network, including mapped links inside buildings. |
 | 편도 한도 / One-way budget | 10분 쉬는 시간에 구매 시간 2분을 가정하면 왕복 보행에 8분, 편도에 4분을 쓸 수 있다. 기본 한도는 **260m**이며 **65m/min = 3.9km/h**에 해당한다. | A 10-minute break with 2 minutes for shopping leaves 4 minutes of walking each way. The default one-way budget is **260 m**, equivalent to **65 m/min or 3.9 km/h**. |
 | 직선거리와 우회계수 / Straight-line distance and detour factor | 같은 두 중심점의 유클리드 거리(EPSG:5179)를 구한다. 우회계수 **k = 보행거리 ÷ 직선거리**이며, 직선거리 모형의 커버 기준은 **보행 한도 ÷ k**다. 기본 가정인 k = 1.3에서는 260 ÷ 1.3 = **200m**다. | Euclidean distance is measured between the same centroids in EPSG:5179. The detour factor **k** is walking distance divided by straight-line distance. The straight-line coverage radius is the walking budget divided by k, giving **200 m** at k = 1.3. |
-| 표본 우회계수 / Empirical estimates | 수요 건물에서 교내 후보 10곳까지 직선거리가 150~250m인 출발–도착 쌍 46개에서 평균 **1.3969**, 중앙값 **1.3876**을 얻었다. | Across 46 origin–destination pairs ending at the ten campus candidates with direct distances of 150–250 m, the mean factor was **1.3969** and the median was **1.3876**. |
+| 표본 우회계수 / Empirical estimates | 수요 건물에서 교내 후보 10곳까지 직선거리가 150~250m인 출발–도착 쌍 46개에서 평균 **1.3961**, 중앙값 **1.3814**을 얻었다. | Across 46 origin–destination pairs ending at the ten campus candidates with direct distances of 150–250 m, the mean factor was **1.3961** and the median was **1.3814**. |
 | 입지 최적화 / Location optimization | 파이썬 노트북에서 Google OR-Tools의 CP-SAT로 최대 커버 입지 문제(MCLP)를 푼다. 최적값을 고정해 공동 최적 조합을 모두 찾고, 조합별 미커버 건물까지 전수조사로 검산한다. | The Python notebook solves the Maximal Covering Location Problem (MCLP) with Google OR-Tools CP-SAT. It fixes the proven optimum, enumerates all tied four-store layouts, and checks each layout and its uncovered buildings by exhaustive enumeration. |
 
 ## 시나리오와 결과 · Scenarios and results
 
-기본 보행 한도 **260m**에서의 결과다. 행은 수요 건물 28곳, 열은 점포 위치다. 모든 시나리오에서 교내 점포 4곳을 선택한다. 교외 점포가 포함되면 2곳 모두 고정 운영한다.
+기본 보행 한도 **260m**에서의 결과다. 행은 수요 건물 28곳, 열은 점포 위치다. 모든 시나리오에서 교내 점포 4곳을 선택한다. 교외 포함 시에는 **CU 과기대정문, 세븐일레븐, GS25 협동문, CU 대진하계** 네 곳을 모두 고정 운영한다.
 
-Results use a **260 m walking-network budget**. Rows represent the 28 demand buildings and columns represent store locations. Every scenario selects four campus stores. When off-campus stores are included, both remain open in addition to the four campus stores.
+Results use a **260 m walking-network budget**. Rows represent the 28 demand buildings and columns represent store locations. Every scenario selects four campus stores. Both scenarios with off-campus service include all four fixed stores in addition to the four selected campus locations.
 
 | 행렬 / Matrix | 교내 후보 / Campus candidates | 고정 교외 점포 / Fixed outside stores | 현재 커버 / Current | 최적 커버 / Optimal | 공동 최적 조합 / Tied layouts |
 |---|---:|---:|---:|---:|---:|
 | 28×10 | 10 | 0 | 21/28 | 24/28 | 2 |
-| 28×12 | 10 | 2 | 21/28 | 24/28 | 2 |
+| 28×14 | 10 | 4 | 21/28 | 24/28 | 7 |
 | 28×28 | 28 | 0 | 21/28 | 26/28 | 16 |
-| 28×30 | 28 | 2 | 21/28 | 26/28 | 16 |
+| 28×32 | 28 | 4 | 21/28 | 26/28 | 24 |
 
-예를 들어 28×30에서 **청운관·하이테크관·어의관·제2학생회관**을 선택하면 **혜성관·미래관**이 미커버다. 제2학생회관을 **상상관**으로 바꾸면 **대륙관·미래관**이 미커버가 된다. 두 조합 모두 26개 건물을 커버한다.
+260m 보행 기준에서 **GS25 협동문**은 KB학사·불암학사·성림학사를, **CU 대진하계**는 KB학사·불암학사를 커버한다. 교외 네 곳을 포함하면 교내 후보 28곳의 최대 커버 수는 26개로 같고, 그 최적값을 달성하는 교내 배치는 16가지에서 24가지로 늘어난다. 예를 들어 28×32에서 **청운관·하이테크관·어의관·제2학생회관**을 선택하면 **혜성관·미래관**이 미커버다. 제2학생회관을 **상상관**으로 바꾸면 **대륙관·미래관**이 미커버가 된다.
 
-For example, in the 28×30 scenario, choosing **청운관, 하이테크관, 어의관, and 제2학생회관** leaves **혜성관 and 미래관** uncovered. Replacing 제2학생회관 with **상상관** leaves **대륙관 and 미래관** uncovered. Both layouts cover 26 buildings.
+Within 260 m on the walking network, GS25 협동문 covers KB학사, 불암학사 and 성림학사. CU 대진하계 covers KB학사 and 불암학사. With all 28 campus candidates, the four fixed stores increase the number of optimal campus layouts from 16 to 24. Both scenarios cover up to 26 buildings. For example, in 28×32, choosing **청운관, 하이테크관, 어의관, and 제2학생회관** leaves **혜성관 and 미래관** uncovered. Replacing 제2학생회관 with **상상관** leaves **대륙관 and 미래관** uncovered.
+
+수림학사와 CU 대진하계의 중심점 간 직선거리는 195.94m이고, 최신 보행망의 최단거리는 267.14m다. 직선 200m 기준으로는 커버되며, 보행 260m 기준에서는 7.14m 초과한다.
+
+The centroids of 수림학사 and CU 대진하계 are 195.94 m apart. Their shortest mapped walk is 267.14 m, which exceeds the 260 m walking budget by 7.14 m even though the store is within the 200 m straight-line radius.
 
 ## 파일 안내 · Repository files
 
